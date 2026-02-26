@@ -1,26 +1,98 @@
 @import "tailwindcss";
 
+@theme {
+  --font-sans: var(--font-montserrat), Arial, Helvetica, sans-serif;
+  --font-display: var(--font-syncopate), "Courier New", Courier, monospace;
+
+  --color-background: var(--vortex-bg);
+  --color-foreground: var(--vortex-text);
+  --color-accent-acid: var(--acid-yellow);
+  --color-accent-magenta: var(--acid-magenta);
+}
+
 :root {
-  --background: #ffffff;
-  --foreground: #171717;
-}
+  /* Minimal Neutral Base - Forced Dark for Chaos Vortex */
+  --vortex-bg: #050505;
+  --vortex-text: #E5E5E5;
 
-@theme inline {
-  --color-background: var(--background);
-  --color-foreground: var(--foreground);
-  --font-sans: var(--font-geist-sans);
-  --font-mono: var(--font-geist-mono);
-}
+  /* Acid / Vaporwave Accents */
+  --acid-yellow: #FFFF00;
+  --acid-magenta: #FF00FF;
+  --glitch-red: #FF0000;
 
-@media (prefers-color-scheme: dark) {
-  :root {
-    --background: #0a0a0a;
-    --foreground: #ededed;
-  }
+  /* Glassmorphism */
+  --glass-bg: rgba(20, 20, 20, 0.4);
+  --glass-border: rgba(255, 255, 255, 0.1);
+
+  /* Dynamic Variables */
+  --chaos-distort: 0deg;
+  --vortex-acid: var(--acid-magenta);
 }
 
 body {
-  background: var(--background);
-  color: var(--foreground);
-  font-family: Arial, Helvetica, sans-serif;
+  background-color: var(--color-background);
+  color: var(--color-foreground);
+  font-family: var(--font-sans);
+  overflow-x: hidden;
+}
+
+/* Base utility classes for repeating aesthetics */
+@layer utilities {
+  .glass-panel {
+    background: var(--glass-bg);
+    backdrop-filter: blur(15px);
+    -webkit-backdrop-filter: blur(15px);
+    border: 1px solid var(--glass-border);
+  }
+
+  .text-kinetic {
+    font-variation-settings: "wght" 400;
+    transition: font-variation-settings 0.3s cubic-bezier(0.645, 0.045, 0.355, 1),
+      transform 0.3s cubic-bezier(0.645, 0.045, 0.355, 1),
+      filter 0.3s ease;
+  }
+
+  .text-kinetic:hover {
+    font-variation-settings: "wght" 800;
+    filter: blur(1.5px);
+  }
+
+  .skeuomorphic-noise {
+    position: relative;
+  }
+
+  .skeuomorphic-noise::after {
+    content: "";
+    position: absolute;
+    inset: 0;
+    opacity: 0.15;
+    mix-blend-mode: overlay;
+    pointer-events: none;
+    background-image: url("data:image/svg+xml,%3Csvg viewBox='0 0 200 200' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='noiseFilter'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.9' numOctaves='3' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23noiseFilter)'/%3E%3C/svg%3E");
+    z-index: 50;
+    /* Ensuring the noise overlays correctly */
+  }
+
+  /* Awwwards specific utilities */
+  .reveal-mask {
+    clip-path: polygon(0 0, 100% 0, 100% 100%, 0% 100%);
+  }
+
+  .text-mask-wrapper {
+    overflow: hidden;
+    line-height: 1.1;
+  }
+}
+
+/* Reduced motion support */
+@media (prefers-reduced-motion: reduce) {
+
+  *,
+  ::before,
+  ::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+    scroll-behavior: auto !important;
+  }
 }
